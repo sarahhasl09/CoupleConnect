@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="white-area"></div>
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h1>{{ blog.title }} Dashboard</h1>
+    </div>
+    <p><strong>Blog ID:</strong> {{ blog.id }}</p>
+    <a href="{{ url_for('new_post', blog_id=blog.id) }}" class="btn btn-primary">Create New Post</a>
+    {% for post in posts %}
+      <article class="dashboard-post">
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.content }}</p>
+        {% if post.image_file %}
+          <img src="{{ url_for('static', filename='uploads/' ~ post.image_file) }}" alt="{{ post.title }}">
+        {% endif %}
+        <p><small>
+          <img src="{{ url_for('static', filename='uploads/' ~ post.author.image_file) }}" alt="{{ post.author.username }}" class="profile-pic">
+          Posted on {{ post.date_posted.strftime('%Y-%m-%d') }} by {{ post.author.username }}</small></p>
+        <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" style="display: inline;">
+          {{ form.hidden_tag() }}
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+{% endblock %}
+
+

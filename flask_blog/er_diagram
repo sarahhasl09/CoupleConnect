@@ -1,0 +1,31 @@
+// ER Diagram for Flask Blog Application
+digraph {
+	User [label="User
+id
+username
+email
+image_file
+password_hash"]
+	Post [label="Post
+id
+title
+date_posted
+content
+user_id
+blog_id"]
+	Blog [label="Blog
+id
+title"]
+	Image [label="Image
+id
+image_file
+post_id"]
+	User_Blog [label="User_Blog
+user_id
+blog_id"]
+	User -> Post [label="1-to-many"]
+	User -> User_Blog [label="1-to-many"]
+	Blog -> User_Blog [label="1-to-many"]
+	Blog -> Post [label="1-to-many"]
+	Post -> Image [label="1-to-many"]
+}

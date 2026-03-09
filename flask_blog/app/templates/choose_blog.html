@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="content-section">
+    <h2>Choose Blog</h2>
+    <a class="btn btn-primary" href="{{ url_for('create_blog') }}">Create Blog</a>
+    <a class="btn btn-primary" href="{{ url_for('join_blog') }}">Join Blog</a>
+  </div>
+{% endblock content %}

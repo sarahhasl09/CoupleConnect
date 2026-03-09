@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="home-page">
+  <div class="text-center">
+    <h1>Connecting hearts, sharing moments.</h1>
+    <p>At CoupleConnect, you can:</p> 
+    <ul> 
+      <li>Create and share beautiful memories with your loved ones.</li> 
+      <li>Write and publish posts to document your journey together.</li> 
+      <li>Upload and share photos that capture your special moments.</li>
+    </ul>
+    <a href="{{ url_for('dashboard', blog_id=current_user.blogs[0].id) }}" class="btn dash" role="button">Your Blog</a>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="landing-page">
+    <div class="text-center">
+      <h1>Welcome to CoupleConnect</h1>
+      <p>A place where you can share and connect with your loved ones.</p>
+      <a href="{{ url_for('login') }}" class="btn login" role="button">Login</a>
+      <a href="{{ url_for('register') }}" class="btn register" role="button">Register</a>
+    </div>
+  </div>
+{% endblock %}
